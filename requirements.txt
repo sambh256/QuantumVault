@@ -1,0 +1,46 @@
+# QuantumVaultSync - project requirements and setup reference
+#
+# This is a human-readable checklist, not a Python dependency file.
+# Install JavaScript dependencies from the repository root with: npm ci
+# The package.json files and package-lock.json are the authoritative dependency manifests.
+
+# Prerequisites
+# - Node.js 20 or newer (LTS recommended)
+# - npm 9 or newer (required for lockfileVersion 3 and npm workspaces)
+# - A modern browser with JavaScript, Web Crypto, and localStorage enabled
+# - For two-device LAN pairing: both devices must reach the same sync server
+
+# Install dependencies (run from the repository root)
+#   npm ci
+
+# Start local development (use separate terminals, from the repository root)
+#   npm run server
+#   npm run client
+#
+# Sync server: http://localhost:8080
+# Web client:  http://localhost:3000
+
+# Optional: connect a client to a sync server on another LAN computer
+# Set VITE_SYNC_SERVER_URL in the environment before starting the client.
+# PowerShell example:
+#   $env:VITE_SYNC_SERVER_URL = 'http://192.168.1.10:8080'
+#   npm run client
+# Replace the example address with the sync-server computer's LAN IP.
+# Allow inbound TCP port 8080 through that computer's firewall.
+# Do not expose the current HTTP sync server directly to the public internet;
+# use HTTPS and suitable access controls for an internet deployment.
+
+# Pairing and security requirements
+# - Start the sync server before initiating device pairing.
+# - Display the receiver device's pairing QR; scan it from the unlocked sender device.
+# - QR data contains public keys and a short-lived session ID, not private keys or vault data.
+# - ML-KEM-768 + X25519 derives a shared key used to encrypt the vault key;
+#   the encrypted vault and pairing response are relayed through the sync server.
+# - Browser camera access may require HTTPS or localhost. On LAN HTTP, paste
+#   the pairing QR payload if the browser blocks camera access.
+# - The current sync server uses in-memory storage; pairing sessions and synced
+#   data are lost when the server restarts.
+
+# Validate the project (from the repository root)
+#   npm test
+#   npm run build

@@ -1,0 +1,17 @@
+{
+  "name": "@quantum-vault/benchmarks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/benchmark.ts"
+  },
+  "dependencies": {
+    "@quantum-vault/crypto-core": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "tsx": "^4.7.2",
+    "typescript": "^5.4.5"
+  }
+}

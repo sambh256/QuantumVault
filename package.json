@@ -1,0 +1,32 @@
+{
+  "name": "quantum-vault-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QuantumVaultSync - Post-Quantum ML-KEM-768 & Hybrid Encrypted Password Manager with Zero-Knowledge Sync",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=packages/crypto-core && npm run build --workspace=packages/client && npm run build --workspace=packages/sync-server",
+    "test": "npm run test --workspaces --if-present",
+    "benchmarks": "npm run start --workspace=packages/benchmarks",
+    "server": "npm run dev --workspace=packages/sync-server",
+    "client": "npm run dev --workspace=packages/client"
+  },
+  "keywords": [
+    "post-quantum",
+    "ml-kem",
+    "kyber",
+    "x25519",
+    "hybrid-cryptography",
+    "password-manager",
+    "zero-knowledge",
+    "argon2id",
+    "aes-256-gcm"
+  ],
+  "author": "QuantumVaultSync Team",
+  "license": "MIT",
+  "devDependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}

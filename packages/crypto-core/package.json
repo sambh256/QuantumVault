@@ -1,0 +1,23 @@
+{
+  "name": "@quantum-vault/crypto-core",
+  "version": "0.1.0",
+  "description": "Post-quantum (ML-KEM-768 / Kyber) and Hybrid cryptographic core for QuantumVaultSync",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test test/ml-kem.test.ts test/hybrid-kem.test.ts test/ml-dsa.test.ts test/pq-ratchet.test.ts test/crdt.test.ts test/secure-memory.test.ts test/vault-engine.test.ts test/qr-codec.test.ts"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^1.2.0",
+    "@noble/curves": "^1.8.0",
+    "@noble/hashes": "^1.7.0",
+    "@noble/post-quantum": "^0.7.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
